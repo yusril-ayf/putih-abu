@@ -2,11 +2,17 @@
 
 Game simulasi kehidupan anak SMA di kota: sekolah, ekskul, berkebun, memancing, layangan, dan bertetangga dengan pemain lain. Satu kota berisi paling banyak 10 pemain.
 
-## Pasang di Render
+## Pasang di Cloudflare Workers (gratis)
 
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/yusril-ayf/putih-abu)
+1. Masuk ke https://dash.cloudflare.com, lalu buka **Workers & Pages**.
+2. Pilih **Create application**, lalu **GitHub**, dan pilih repository ini.
+3. Biarkan namanya `putih-abu`, lalu tekan **Save and Deploy**.
 
-Pengaturannya sudah ada di `render.yaml`. Pada paket gratis, server tidur setelah 15 menit tanpa pemain dan butuh sekitar satu menit untuk bangun.
+Pengaturannya ada di `wrangler.jsonc`. Setiap perubahan di cabang `main` dipasang otomatis.
+
+## Pilihan lain: Render
+
+`render.yaml` sudah tersedia. Render kadang meminta kartu untuk verifikasi, dan paket gratisnya tidur setelah 15 menit sepi.
 
 ## Jalankan di komputer sendiri
 
@@ -19,7 +25,8 @@ Buka http://localhost:3000.
 
 ## Isi folder
 
-- `server.js`: menyajikan game dan menghubungkan pemain. Tidak menyimpan data pemain ke disk.
+- `src/worker.js`: server main bersama untuk Cloudflare.
+- `server.js`: server yang sama untuk Node.js. Keduanya tidak menyimpan data pemain.
 - `public/index.html`: halaman dan tampilan.
 - `public/data.js`, `public/warga.js`: soal, jadwal, warga, barang, dan misi.
 - `public/dunia.js`, `public/dunia2.js`: kota 3D.
