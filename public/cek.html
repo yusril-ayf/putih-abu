@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Cek sambungan Putih Abu</title>
+<style>body{font:17px/1.5 system-ui,sans-serif;max-width:520px;margin:0 auto;padding:24px;background:#fff8e6;color:#4a2f20}li{margin:8px 0}</style></head><body>
+<h1>Cek sambungan</h1><p>Halaman ini mencoba server main bersama dengan pemain tiruan di kota sementara.</p><ol id="h"></ol><p id="s"><b>Memeriksa...</b></p>
+<script>
+const kode='cek'+Math.random().toString(36).slice(2,8),tulis=t=>{const e=document.createElement('li');e.textContent=t;h.append(e)},
+masuk=(n,k=kode)=>new Promise((ok,no)=>{const w=new WebSocket((location.protocol=='https:'?'wss://':'ws://')+location.host+'/main?kode='+k),o={w,lihat:new Map};setTimeout(()=>no('server tidak menjawab'),15000);w.onerror=()=>no('sambungan ditolak');w.onopen=()=>w.send(JSON.stringify({t:'masuk',kode:k,s:{v:1,n}}));w.onmessage=e=>{const d=JSON.parse(e.data);if(d.t=='ok'){o.id=d.id;ok(o)}else if(d.t=='penuh')ok({penuh:1});else if(d.t=='semua')for(const[i,s]of d.a)s?o.lihat.set(i,s):o.lihat.delete(i)}}),
+tunggu=async(f,p)=>{const t=performance.now();while(!f()){if(performance.now()-t>8000)throw p;await new Promise(r=>setTimeout(r,20))}return Math.round(performance.now()-t)};
+(async()=>{const P=[];try{const a=await masuk('A');P.push(a);tulis('Pemain A masuk.');const b=await masuk('B');P.push(b);tulis('Pemain B masuk.');
+await tunggu(()=>a.lihat.has(b.id)&&b.lihat.has(a.id),'pemain tidak saling terlihat');tulis('A dan B saling terlihat.');
+a.w.send(JSON.stringify({t:'s',s:{v:1,n:'A',x:77}}));const ms=await tunggu(()=>b.lihat.get(a.id)?.x==77,'gerakan tidak sampai');tulis('Gerakan A sampai ke B dalam '+ms+' milidetik.');
+for(let i=3;i<11;i++)P.push(await masuk('P'+i));const c=await masuk('P11');if(!c.penuh)throw'batas 10 pemain tidak berjalan';tulis('Pemain ke-11 ditolak. Batas 10 pemain berjalan.');
+b.w.close();await tunggu(()=>!a.lihat.has(b.id),'pemain yang keluar masih terlihat');tulis('Pemain yang keluar langsung hilang.');s.innerHTML='<b>Semua lolos. Main bersama siap dipakai.</b>'}catch(e){s.textContent='Gagal: '+e}finally{P.forEach(p=>p.w&&p.w.close())}})()
+</script></body></html>

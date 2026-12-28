@@ -71,6 +71,6 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;p
 <div id="ov"><div id="box" class="pn"></div></div><div id="gelap"></div>
 <div id="ld"><div><div class="jd" style="font-size:40px">Putih Abu</div><div id="lt">Menyiapkan kota…</div><div class="bar"><i id="lb" style="width:10%"></i></div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
-<script>if(!window.THREE)document.getElementById('lt').textContent='Mesin 3D gagal dimuat. Periksa internet lalu buka lagi halaman ini.'</script>
+<script>{const p=t=>{const e=document.getElementById('lt');if(e)e.textContent=t};let g=null;try{const c=document.createElement('canvas');g=c.getContext('webgl2')||c.getContext('webgl')}catch(e){}if(!window.THREE)p('Mesin 3D gagal dimuat. Periksa internet lalu buka lagi halaman ini.');else if(!g)p('Browser ini belum mendukung tampilan 3D. Coba buka di Chrome atau Safari versi terbaru.');else addEventListener('error',e=>{if(e.message)p('Game gagal dimuat. Muat ulang halaman ini.')})}</script>
 <script>self.MP_WS=1</script><script src="data.js"></script><script src="warga.js"></script><script src="dunia.js"></script><script src="dunia2.js"></script><script src="acara.js"></script><script src="bersama.js"></script><script src="main.js"></script>
 </body></html>
