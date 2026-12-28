@@ -1,0 +1,10 @@
+{
+  "name": "putih-abu",
+  "version": "5.0.0",
+  "private": true,
+  "description": "Game Putih Abu dengan server main bersama, maksimal 10 pemain per kota",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": { "ws": "^8.18.0" }
+}

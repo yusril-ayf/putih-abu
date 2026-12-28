@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: putih-abu
+    runtime: node
+    plan: free
+    region: singapore
+    branch: main
+    buildCommand: npm install
+    startCommand: npm start
