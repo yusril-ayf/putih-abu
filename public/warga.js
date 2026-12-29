@@ -104,10 +104,13 @@ roti:['Roti isi',2000,25,'m'],kopi:['Kopi susu',3000,20,'m'],nasi:['Nasi bungkus
 bunga:['Buket bunga',6000,0,'k'],buku:['Buku cerita',8000,0,'k'],boneka:['Boneka',10000,0,'k'],syal:['Syal rajut',9000,0,'k'],cokelat:['Cokelat',5000,15,'k'],bola:['Bola',9000,0,'k'],tehc:['Teh celup',4000,0,'k'],topi:['Topi rimba',9000,0,'k'],
 cacing:['Umpan cacing',200,0,'b'],udang:['Umpan udang',600,0,'b'],pakan:['Pakan ternak',800,0,'b']};
 const BELI={roti:5000,kopi:7000,nasi:9000,bakso:9000,soto:9000,gorengan:3000,martabak:14000,kelapa:7000,sate:12000,bakar:5000,esteh:3000,mie:7000,pisang:4000,puding:5000,bunga:15000,buku:18000,boneka:24000,syal:20000,cokelat:11000,bola:20000,tehc:9000,topi:20000,cacing:1000,udang:2500,pakan:2000};
-const BIBIT={kangkung:[3000,3],tomat:[4000,4],cabai:[5000,5],jagung:[7000,6]};
+const BIBIT={kangkung:[3000,1],tomat:[4000,1],cabai:[5000,2],jagung:[7000,2]};
 const TOKO=[['pancing','Pancing bambu',15000],['pancing2','Pancing karbon (waktu tarik lebih lama)',65000],['sepatu','Sepatu lari (jalan lebih cepat)',40000],['gembor','Gembor besar (siram semua petak)',50000],['helm','Helm sepeda (gowes lebih cepat, tabrakan lebih ringan)',60000],['laptop','Laptop bekas (latihan malam 2 kali lipat)',120000]];
 const TERNAK={ayam:['Ayam',18000,'telur'],kambing:['Kambing',55000,'susuk'],sapi:['Sapi',130000,'susus']};
 const IKAN={kolam:[['lele',.55],['nila',.85],['mas',1]],dermaga:[['lele',.4],['nila',.75],['gurame',1]],laut:[['tongkol',.5],['cumi',.8],['kakap',1]],terjun:[['nila',.35],['mas',.75],['gurame',1]]};
+
+/* hasil kebun, ikan, dan ternak dihargai lebih tinggi */
+for(const k in ITEM)if(ITEM[k][3]=='h')ITEM[k][1]=Math.round(ITEM[k][1]*1.5/500)*500;
 
 /* ----- warga ----- */
 const NAMA={ibu:'Ibu',ratna:'Bu Ratna',yoga:'Pak Yoga',hadi:'Pak Hadi',dewi:'Bu Dewi',kantin:'Mbak Kantin',karto:'Pak Karto',mira:'Kak Mira',asep:'Kang Asep',lina:'Ci Lina',slamet:'Pak Slamet',bima:'Bima',sari:'Sari',danu:'Danu',laras:'Laras',putri:'Putri',rizky:'Rizky',santi:'Bu Santi',wati:'Bu Wati',nenek:'Nenek Ijah',om:'Om Budi',tante:'Tante Rini',rt:'Pak RT',joyo:'Pak Joyo',nyoman:'Bu Nyoman',jarwo:'Mbah Jarwo',ucok:'Bang Ucok',ferdi:'Mas Ferdi',darmi:'Bu Darmi',w1:'Mas Joko',w2:'Bu Tuti',w3:'Kak Nia',w4:'Pak Gino'};
