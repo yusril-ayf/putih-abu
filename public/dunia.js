@@ -1,5 +1,5 @@
 /* Dunia 3D: satu peta kota menyatu. x ke timur, z ke selatan, satuan meter. */
-const WX=150,WZ=112,KX=96,KZ=72,GW=300,GH=224,grid=new Uint8Array(GW*GH);
+const WX=206,WZ=112,KX=96,KZ=72,GW=412,GH=224,grid=new Uint8Array(GW*GH);
 const blok=(x0,z0,x1,z1,v=1)=>{for(let j=Math.max(0,Math.floor(z0*2+.01));j<Math.min(GH,Math.ceil(z1*2-.01));j++)for(let i=Math.max(0,Math.floor(x0*2+.01));i<Math.min(GW,Math.ceil(x1*2-.01));i++)grid[j*GW+i]=v};
 /* tinggi tanah: hanya daerah gunung yang menanjak */
 const tinggi=(x,z)=>{if(x<98)return 0;const t=clamp((25-Math.hypot(x-124,z-28))/19,0,1);return 8.5*t*t*(3-2*t)};
@@ -142,7 +142,7 @@ ST.pecah();
 /* gedung kota di kejauhan */
 {const A=new Bentuk,K=new Bentuk;const men=(x,z,w,h,c)=>{A.box(x,0,z,w,h,w*.8,c);A.box(x,h,z,w*.6,.8,w*.5,'#cbbfae');for(let y=1.6;y<h-1;y+=1.9)for(let u=-w/2+.8;u<w/2-.4;u+=1.4)K.box(x+u,y,z+w*.4+.02,.8,1,.06,'#fff')};for(let i=0;i<17;i++)men(-4+i*6.6,-6-(i%3)*3,4.6+(i*7%3)*.6,7+(i*47%11),['#e9c9a4','#c9d4dc','#e3a78c','#d9d2bc','#b8c9b4'][i%5]);for(let i=0;i<9;i++)men(-7-(i%2)*4,6+i*8,5,5+(i*31%7),['#d9d2bc','#e3a78c','#c9d4dc'][i%3]);scene.add(A.mesh(matV,false),K.mesh(matKaca,false))}
 /* pohon dan bunga */
-const goyang=[];function tebar(b,arr,cast=true){const u=24,m={},g0=b.geo();for(const q of arr){const k=Math.floor(q[0]/u)+','+Math.floor(q[1]/u);(m[k]||(m[k]=[])).push(q)}for(const k in m){const[a,c]=k.split(',').map(Number),g=g0.clone();g.boundingSphere=new T3.Sphere(new T3.Vector3((a+.5)*u,3,(c+.5)*u),23);const e=new T3.InstancedMesh(g,matV,m[k].length);m[k].forEach(([x,z,s=1,r=R()*6],i)=>e.setMatrixAt(i,_m.compose(new T3.Vector3(x,tinggi(x,z),z),_q.setFromEuler(_e.set(0,r,0)),new T3.Vector3(s,s,s))));e.castShadow=cast;e.receiveShadow=true;scene.add(e)}}
+const goyang=[];function tebar(b,arr,cast=true){const u=24,m={},g0=b.geo();for(const q of arr){const k=Math.floor(q[0]/u)+','+Math.floor(q[1]/u);(m[k]||(m[k]=[])).push(q)}for(const k in m){const[a,c]=k.split(',').map(Number),g=g0.clone();g.boundingSphere=new T3.Sphere(new T3.Vector3((a+.5)*u,3,(c+.5)*u),23);const e=new T3.InstancedMesh(g,matV,m[k].length);m[k].forEach(([x,z,s=1,r=R()*6],i)=>e.setMatrixAt(i,_m.compose(new T3.Vector3(x,tinggi(x,z),z),_q.setFromEuler(_e.set(0,r,0)),new T3.Vector3(s,s,s))));e.castShadow=cast;e.receiveShadow=true;e.frustumCulled=true;scene.add(e)}}
 const daun=(b,x,y,z,r,cs)=>{for(let i=0;i<12;i++){const a=i*2.4,h=1-i/6,q=Math.sqrt(1-Math.min(1,h*h));b.add(US2,x+Math.cos(a)*q*r*.62,y+h*r*.5,z+Math.sin(a)*q*r*.62,cs[i%cs.length],r*1.05,r*.92,r*1.05,a,0,0,.38)}};
 const P1=new Bentuk;P1.cyl(0,0,0,.2,1.5,'#8a5a36',.13);daun(P1,0,2.25,0,1.25,['#6aa844','#7fbb52','#5b9639']);const P2=new Bentuk;P2.cyl(0,0,0,.15,1.6,'#7a5240',.1);daun(P2,0,2.2,0,1.05,['#f3a6b8','#f7c0cc','#ea8ea6']);const P3=new Bentuk;P3.cyl(0,0,0,.14,1.7,'#9aa05a',.11);for(let i=0;i<8;i++){const a=i*.785;P3.add(US,Math.cos(a)*.75,1.95-(i%2)*.15,Math.sin(a)*.75,i%2?'#7fbb52':'#69a340',1.7,.09,.5,-a,0,-.35)}
 const PT=[[],[],[]];const pohon=(t,x,z,s=1)=>{PT[t].push([x,z,s]);blok(x-.3,z-.3,x+.3,z+.3)};

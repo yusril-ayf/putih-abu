@@ -3,10 +3,31 @@ import { DurableObject } from 'cloudflare:workers';
 const MAKS = 10, KOTA_UMUM = 30;
 const objek = d => d && typeof d === 'object' && !Array.isArray(d);
 
+// Kode simpanan: 10 huruf acak, satu objek kecil per kode, terhapus setelah 180 hari tidak dipakai.
+const HURUF = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ', MAKS_SIMPAN = 48000;
+const kodeBaru = () => [...crypto.getRandomValues(new Uint8Array(10))].map(b => HURUF[b % 32]).join('');
+const jawab = (d, status = 200) => Response.json(d, { status, headers: { 'cache-control': 'no-store' } });
+async function simpan(req, env, url) {
+  const obj = k => env.KOTA.getByName('simpan:' + k), sah = k => typeof k === 'string' && /^[2-9A-HJ-NP-Z]{10}$/.test(k);
+  if (req.method === 'GET') {
+    const k = url.searchParams.get('kode'); if (!sah(k)) return jawab({ e: 'kode' }, 404);
+    const isi = await obj(k).baca(); return isi ? jawab({ isi }) : jawab({ e: 'kosong' }, 404);
+  }
+  if (req.method !== 'POST') return jawab({ e: 'metode' }, 405);
+  const asal = req.headers.get('origin'); if (asal && asal !== url.origin) return jawab({ e: 'asal' }, 403);
+  const raw = await req.text(); if (raw.length > MAKS_SIMPAN * 2) return jawab({ e: 'besar' }, 413);
+  let d, g; try { d = JSON.parse(raw); g = JSON.parse(d.isi); } catch { return jawab({ e: 'isi' }, 400); }
+  if (d.isi.length > MAKS_SIMPAN) return jawab({ e: 'besar' }, 413);
+  if (!objek(g) || g.v !== 2 || !objek(g.skill)) return jawab({ e: 'isi' }, 400);
+  if (sah(d.kode) && await obj(d.kode).tulis(d.isi, false)) return jawab({ kode: d.kode });
+  const k = kodeBaru(); await obj(k).tulis(d.isi, true); return jawab({ kode: k });
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     if (url.pathname === '/waktu') return Response.json({ t: Date.now() }, { headers: { 'cache-control': 'no-store' } });
+    if (url.pathname === '/simpan') return simpan(req, env, url);
     if (url.pathname !== '/main') return env.ASSETS.fetch(req);
     if (req.headers.get('Upgrade') !== 'websocket') return new Response('Butuh WebSocket', { status: 426 });
     const kode = (url.searchParams.get('kode') || 'umum').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 12) || 'umum';
@@ -25,6 +46,10 @@ export default {
 
 export class Kota extends DurableObject {
   constructor(ctx, env) { super(ctx, env); this.s = new Map(); this.baru = new Set(); this.jatah = new Map(); this.jadwal = null; }
+  // dipakai hanya oleh objek bernama "simpan:KODE"
+  async baca() { const v = await this.ctx.storage.get('isi'); if (v) await this.ctx.storage.setAlarm(Date.now() + 180 * 864e5); return v || null; }
+  async tulis(isi, baru) { if (!baru && !(await this.ctx.storage.get('isi'))) return false; await this.ctx.storage.put('isi', isi); await this.ctx.storage.setAlarm(Date.now() + 180 * 864e5); return true; }
+  async alarm() { await this.ctx.storage.deleteAll(); }
   hidup() { return this.ctx.getWebSockets().filter(w => w.readyState === 1); }
   kirim(ws, d) { try { ws.send(JSON.stringify(d)); } catch {} }
 
