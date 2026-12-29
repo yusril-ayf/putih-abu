@@ -5,6 +5,7 @@ const PORT = process.env.PORT || 3000, MAKS = 10, ROOT = path.join(__dirname, 'p
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.png': 'image/png' };
 
 const web = http.createServer((req, res) => {
+  if (req.url.split('?')[0] === '/waktu') { res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }).end(JSON.stringify({ t: Date.now() })); return; }
   let p;
   try { p = decodeURIComponent(req.url.split('?')[0]); } catch { res.writeHead(400).end(); return; }
   const f = path.normalize(path.join(ROOT, p === '/' ? 'index.html' : p));
@@ -44,7 +45,7 @@ wss.on('connection', ws => {
       nama = k; id = 'p' + (no++).toString(36);
       if (!kota.has(k)) kota.set(k, new Map());
       const m = kota.get(k);
-      kirim(ws, { t: 'ok', id, kota: k });
+      kirim(ws, { t: 'ok', id, kota: k, w: Date.now() });
       kirim(ws, { t: 'semua', a: [...m].map(([i, p]) => [i, p.s]) });
       m.set(id, { ws, s, baru: true });
     } else if (d.t === 's' && nama && s) {

@@ -58,6 +58,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;p
 #pt{position:relative;border-radius:14px;overflow:hidden;border:3px solid var(--wood);margin-bottom:12px}#pt canvas{width:100%;display:block}#pt i{position:absolute;width:18px;height:18px;margin:-9px;border-radius:50%;background:var(--red);border:3px solid #fff}
 #jdl{position:fixed;left:0;right:0;top:7%;text-align:center;pointer-events:none;font-size:clamp(58px,17vw,120px);color:#fff8e6;text-shadow:0 5px 0 var(--red),0 9px 22px rgba(80,30,10,.6)}
 #ld{position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:24px;background:#f2b27c;font-size:20px}#ld .bar{width:220px;margin:12px auto}
+#malam{position:fixed;inset:0;display:none;place-items:center;text-align:center;padding:24px;background:#141a33 radial-gradient(circle at 20% 18%,#fff 0 1.5px,transparent 2px) 0 0/120px 130px;color:#fff8e6;opacity:0;transition:opacity .6s;font-size:18px}#malam>div{background:#141a33;padding:10px 22px;border-radius:20px}#mlj{font-size:72px;color:#ffd98a}
 #gelap{position:fixed;inset:0;background:#1c1420;opacity:0;pointer-events:none;transition:opacity .45s}
 </style>
 <canvas id="c" aria-label="Area permainan"></canvas>
@@ -68,9 +69,9 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;p
 <button id="act" class="go"></button><button id="spd">Naik sepeda</button>
 <div id="dlg" class="pn" role="dialog"><div class="k"><img alt=""><div><h3></h3><p></p></div></div><div class="ch"></div></div>
 <h1 id="jdl" class="jd">Putih Abu</h1>
-<div id="ov"><div id="box" class="pn"></div></div><div id="gelap"></div>
+<div id="ov"><div id="box" class="pn"></div></div><div id="gelap"></div><div id="malam"><div><div id="mlj" class="jd">23:00</div><p id="mlt"></p><p id="mls"></p></div></div>
 <div id="ld"><div><div class="jd" style="font-size:40px">Putih Abu</div><div id="lt">Menyiapkan kota…</div><div class="bar"><i id="lb" style="width:10%"></i></div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
 <script>{const p=t=>{const e=document.getElementById('lt');if(e)e.textContent=t};let g=null;try{const c=document.createElement('canvas');g=c.getContext('webgl2')||c.getContext('webgl')}catch(e){}if(!window.THREE)p('Mesin 3D gagal dimuat. Periksa internet lalu buka lagi halaman ini.');else if(!g)p('Browser ini belum mendukung tampilan 3D. Coba buka di Chrome atau Safari versi terbaru.');else addEventListener('error',e=>{if(e.message)p('Game gagal dimuat. Muat ulang halaman ini.')})}</script>
-<script>self.MP_WS=1</script><script src="data.js"></script><script src="warga.js"></script><script src="dunia.js"></script><script src="dunia2.js"></script><script src="acara.js"></script><script src="bersama.js"></script><script src="main.js"></script>
+<script>self.MP_WS=1</script><script src="data.js"></script><script src="warga.js"></script><script src="dunia.js"></script><script src="dunia2.js"></script><script src="waktu.js"></script><script src="acara.js"></script><script src="bersama.js"></script><script src="main.js"></script>
 </body></html>

@@ -30,6 +30,7 @@ Buka http://localhost:3000.
 - `public/index.html`: halaman dan tampilan.
 - `public/data.js`, `public/warga.js`: soal, jadwal, warga, barang, dan misi.
 - `public/dunia.js`, `public/dunia2.js`: kota 3D.
+- `public/waktu.js`: jam bersama. Atur kecepatan waktu di `SIANG` dan `MALAM`.
 - `public/acara.js`: presensi, rumah sakit, layangan, dan hantu.
 - `public/bersama.js`: Kampung Pemain dan main bersama.
 - `public/main.js`: alur utama game.

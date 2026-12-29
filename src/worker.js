@@ -6,6 +6,7 @@ const objek = d => d && typeof d === 'object' && !Array.isArray(d);
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
+    if (url.pathname === '/waktu') return Response.json({ t: Date.now() }, { headers: { 'cache-control': 'no-store' } });
     if (url.pathname !== '/main') return env.ASSETS.fetch(req);
     if (req.headers.get('Upgrade') !== 'websocket') return new Response('Butuh WebSocket', { status: 426 });
     const kode = (url.searchParams.get('kode') || 'umum').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 12) || 'umum';
@@ -50,7 +51,7 @@ export class Kota extends DurableObject {
     if (!objek(d) || !objek(d.s)) return;
     if (d.t === 'masuk' && !i.masuk) {
       i.masuk = true; i.t = kini; ws.serializeAttachment(i);
-      this.kirim(ws, { t: 'ok', id: i.id, kota: i.kota });
+      this.kirim(ws, { t: 'ok', id: i.id, kota: i.kota, w: Date.now() });
       this.kirim(ws, { t: 'semua', a: [...this.s] });
     } else if (d.t !== 's' || !i.masuk) return;
     this.s.set(i.id, d.s); this.baru.add(i.id);
