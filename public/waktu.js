@@ -4,7 +4,11 @@ const SIANG=1020,MALAM=30,SIKLUS=SIANG+MALAM,EPO=Date.UTC(2026,0,5);
 let selisih=0,geserUji=0;
 const waktuK=()=>{const s=(Date.now()+selisih+geserUji-EPO)/1000,D=Math.floor(s/SIKLUS),r=s-D*SIKLUS;return r<SIANG?{D,t:360+r,malam:false,sisa:0}:{D,t:1380+(r-SIANG)/MALAM*420,malam:true,sisa:SIKLUS-r}};
 const SMT=(D=waktuK().D)=>Math.floor(D/14)%2+1;
-const cuacaH=D=>{let x=(D*7919+13)%2147483647;for(let i=0;i<4;i++)x=(x*16807+11)%2147483647;return x/2147483647<(SMT(D)==2?.42:.12)?1:0};
+const acak=(D,k)=>{let x=Math.imul(D+1,374761393)^Math.imul(k+7,668265263);x=Math.imul(x^x>>>13,1274126177);x=Math.imul(x^x>>>16,2246822519);return((x^x>>>14)>>>0)/4294967296};
+/* Tiap 14 hari: hari 10-14 musim salju. Di sisa harinya bisa ada hujan beruntun, dan hujan 3 hari berturut-turut menjadi banjir. */
+const mod14=D=>((D%14)+14)%14,musimK=(D=waktuK().D)=>mod14(D)>8?1:0;
+const cuacaH=D=>{const d=mod14(D),c=Math.floor(D/14);if(d>8)return 0;const L=[0,2,3,4,4,5][Math.floor(acak(c,31)*6)],s=1+Math.floor(acak(c,32)*4);return d>=s&&d<s+L||acak(D,33)<.1?1:0};
+const banjirK=(D=waktuK().D)=>cuacaH(D)&&cuacaH(D-1)&&cuacaH(D-2)?2:!cuacaH(D)&&cuacaH(D-1)&&cuacaH(D-2)&&cuacaH(D-3)?1:0,saljuK=(D=waktuK().D)=>acak(D,34)<.75;
 /* jam HP bisa meleset, jadi disamakan dengan jam server */
 const pasSelisih=(ts,a,b)=>{if(typeof ts=='number'&&isFinite(ts)&&b-a<8000)selisih=ts-(a+b)/2};
 async function samakanJam(){try{const a=Date.now();if(self.MP_WS){const r=await fetch('/waktu',{cache:'no-store'}),j=await r.json();pasSelisih(j.t,a,Date.now())}else{const r=await fetch('data.js?jam='+a,{method:'HEAD',cache:'no-store'}),h=r.headers.get('date'),b=Date.now(),s=h&&Date.parse(h)+500-(a+b)/2;if(s&&Math.abs(s)>2500)selisih=s}}catch(e){}}
